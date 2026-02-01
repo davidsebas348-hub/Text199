@@ -1,5 +1,5 @@
 -- ===============================
--- FOLLOW DESDE ARRIBA + CAMERA LOCK SOLO SI NO TENEMOS Knife
+-- FOLLOW DESDE ARRIBA + CAMERA LOCK SOLO SI NO TENEMOS Knife + SOLO EQUIPOS DISTINTOS DE LOBBY
 -- ===============================
 
 if not game:IsLoaded() then game.Loaded:Wait() end
@@ -39,14 +39,22 @@ end
 
 -- Buscar siguiente objetivo válido
 local function findNextTarget()
+    -- Jugadores en equipo distinto de Lobby
     for _, plr in pairs(Players:GetPlayers()) do
-        if plr ~= LocalPlayer and plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") then
+        if plr ~= LocalPlayer 
+           and plr.Team 
+           and plr.Team.Name ~= "Lobby" 
+           and plr.Character 
+           and plr.Character:FindFirstChild("HumanoidRootPart") then
+           
             local hum = plr.Character:FindFirstChild("Humanoid")
             if hum and hum.Health > 0 then
                 return plr.Character
             end
         end
     end
+
+    -- NPCs (todos)
     for _, npc in pairs(botsFolder:GetChildren()) do
         if npc:IsA("Model") and npc:FindFirstChild("HumanoidRootPart") then
             local hum = npc:FindFirstChild("Humanoid")
@@ -55,6 +63,7 @@ local function findNextTarget()
             end
         end
     end
+
     return nil
 end
 
